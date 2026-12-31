@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="status_running">En marche. Vous pouvez copier des fichiers.</string>
+    <string name="status_no_network">Pas de réseau. Connectez le téléviseur au Wi-Fi ou par câble.</string>
+    <string name="status_no_permission">SMB2TV a besoin d’accéder aux fichiers. Appuyez sur « Autoriser l’accès ».</string>
+    <string name="status_error">Impossible de démarrer le serveur : %1$s</string>
+    <string name="port_busy">Port utilisé par une autre application : %1$s</string>
+    <string name="status_starting">Démarrage…</string>
+    <string name="label_smb">Linux, gestionnaire de fichiers du téléphone (sans mot de passe)</string>
+    <string name="label_web">Navigateur : téléphone et tout ordinateur</string>
+    <string name="label_windows">Windows 11 24H2 ou plus récent, dans l’invite de commandes</string>
+    <string name="qr_description">Code QR avec l’adresse web</string>
+    <string name="hint">Les fichiers ne peuvent être copiés que lorsque cet écran est ouvert.</string>
+    <string name="cancel">Annuler</string>
+    <string name="folder">Les fichiers vont dans le dossier Download. Espace libre : %1$s</string>
+    <string name="folder_error">Impossible d’écrire dans le dossier Download.</string>
+    <string name="allow_access">Autoriser l’accès</string>
+    <string name="exit_question">Copie de fichiers en cours. Fermer quand même ?</string>
+    <string name="exit_note">Le fichier en cours de copie sera incomplet.</string>
+    <string name="exit">Fermer</string>
+    <string name="receiving">Réception : %1$s · %2$s · %3$s/s</string>
+    <string name="sending">Envoi : %1$s · %2$s · %3$s/s</string>
+    <string name="last_file">Dernier fichier : %1$s</string>
+
+    <string name="language">fr</string>
+
+    <string name="web_send">Envoyer des fichiers ici</string>
+    <string name="web_new_folder">Nouveau dossier</string>
+    <string name="web_folder_name">Nom du dossier</string>
+    <string name="web_open">Ouvrir</string>
+    <string name="web_download">Télécharger</string>
+    <string name="web_delete">Supprimer</string>
+    <string name="web_delete_question">Supprimer « %1$s » du téléviseur ? Cette action est irréversible.</string>
+    <string name="web_replace_question">« %1$s » existe déjà. Le remplacer ?</string>
+    <string name="web_up">niveau supérieur</string>
+    <string name="web_free">Espace libre : %1$s</string>
+    <string name="web_empty">Vide.</string>
+    <string name="web_done">terminé</string>
+    <string name="web_waiting">en attente</string>
+    <string name="web_lost">Pas de connexion. Vérifiez que SMB2TV est ouvert sur le téléviseur.</string>
+    <string name="web_error">Erreur %1$s</string>
+    <string name="web_error_403">Impossible d’écrire dans ce dossier</string>
+    <string name="web_error_404">Introuvable</string>
+    <string name="web_error_409">Ce nom existe déjà</string>
+    <string name="web_error_413">Le fichier est trop volumineux pour ce disque</string>
+    <string name="web_error_507">Espace insuffisant sur le disque</string>
+</resources>

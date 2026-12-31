@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="status_running">Działa. Możesz przegrywać pliki.</string>
+    <string name="status_no_network">Brak sieci. Podłącz telewizor do Wi-Fi lub kablem.</string>
+    <string name="status_no_permission">SMB2TV potrzebuje zgody na dostęp do plików. Naciśnij „Zezwól na dostęp”.</string>
+    <string name="status_error">Nie można uruchomić serwera: %1$s</string>
+    <string name="port_busy">Port zajęty przez inną aplikację: %1$s</string>
+    <string name="status_starting">Uruchamianie…</string>
+    <string name="label_smb">Linux, menedżer plików w telefonie (bez hasła)</string>
+    <string name="label_web">Przeglądarka: telefon i każdy komputer</string>
+    <string name="label_windows">Windows 11 24H2 lub nowszy, w wierszu polecenia</string>
+    <string name="qr_description">Kod QR z adresem strony</string>
+    <string name="hint">Pliki można przegrywać tylko wtedy, gdy ten ekran jest otwarty.</string>
+    <string name="cancel">Anuluj</string>
+    <string name="folder">Pliki trafiają do katalogu Download. Wolne miejsce: %1$s</string>
+    <string name="folder_error">W katalogu Download nie można zapisywać.</string>
+    <string name="allow_access">Zezwól na dostęp</string>
+    <string name="exit_question">Trwa przegrywanie. Zamknąć mimo to?</string>
+    <string name="exit_note">Przegrywany plik będzie niekompletny.</string>
+    <string name="exit">Zamknij</string>
+    <string name="receiving">Odbieram: %1$s · %2$s · %3$s/s</string>
+    <string name="sending">Wysyłam: %1$s · %2$s · %3$s/s</string>
+    <string name="last_file">Ostatni plik: %1$s</string>
+
+    <string name="language">pl</string>
+
+    <string name="web_send">Upload – wyślij pliki tutaj</string>
+    <string name="web_new_folder">Nowy katalog</string>
+    <string name="web_folder_name">Nazwa katalogu</string>
+    <string name="web_open">Otwórz</string>
+    <string name="web_download">Pobierz</string>
+    <string name="web_delete">Usuń</string>
+    <string name="web_delete_question">Usunąć plik „%1$s” z telewizora? Tego nie da się cofnąć.</string>
+    <string name="web_replace_question">Plik „%1$s” już istnieje. Zastąpić?</string>
+    <string name="web_up">poziom wyżej</string>
+    <string name="web_free">Wolne miejsce: %1$s</string>
+    <string name="web_empty">Pusto.</string>
+    <string name="web_done">gotowe</string>
+    <string name="web_waiting">czeka</string>
+    <string name="web_lost">Brak połączenia. Sprawdź, czy aplikacja SMB2TV jest otwarta na telewizorze.</string>
+    <string name="web_error">Błąd %1$s</string>
+    <string name="web_error_403">Brak dostępu do zapisu w tym katalogu</string>
+    <string name="web_error_404">Nie znaleziono</string>
+    <string name="web_error_409">Taka nazwa już istnieje</string>
+    <string name="web_error_413">Plik jest za duży dla tego dysku</string>
+    <string name="web_error_507">Za mało miejsca na dysku</string>
+</resources>

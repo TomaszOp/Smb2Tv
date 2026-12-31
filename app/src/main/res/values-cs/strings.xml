@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="status_running">Běží. Můžete kopírovat soubory.</string>
+    <string name="status_no_network">Žádná síť. Připojte televizor k Wi-Fi nebo kabelem.</string>
+    <string name="status_no_permission">SMB2TV potřebuje přístup k souborům. Stiskněte „Povolit přístup“.</string>
+    <string name="status_error">Server nelze spustit: %1$s</string>
+    <string name="port_busy">Port používá jiná aplikace: %1$s</string>
+    <string name="status_starting">Spouštění…</string>
+    <string name="label_smb">Linux, správce souborů v telefonu (bez hesla)</string>
+    <string name="label_web">Prohlížeč: telefon a jakýkoli počítač</string>
+    <string name="label_windows">Windows 11 24H2 nebo novější, v příkazovém řádku</string>
+    <string name="qr_description">QR kód s webovou adresou</string>
+    <string name="hint">Soubory lze kopírovat, jen když je tato obrazovka otevřená.</string>
+    <string name="cancel">Zrušit</string>
+    <string name="folder">Soubory se ukládají do složky Download. Volné místo: %1$s</string>
+    <string name="folder_error">Do složky Download nelze zapisovat.</string>
+    <string name="allow_access">Povolit přístup</string>
+    <string name="exit_question">Probíhá kopírování souborů. Přesto zavřít?</string>
+    <string name="exit_note">Právě kopírovaný soubor bude neúplný.</string>
+    <string name="exit">Zavřít</string>
+    <string name="receiving">Příjem: %1$s · %2$s · %3$s/s</string>
+    <string name="sending">Odesílání: %1$s · %2$s · %3$s/s</string>
+    <string name="last_file">Poslední soubor: %1$s</string>
+
+    <string name="language">cs</string>
+
+    <string name="web_send">Nahrát soubory sem</string>
+    <string name="web_new_folder">Nová složka</string>
+    <string name="web_folder_name">Název složky</string>
+    <string name="web_open">Otevřít</string>
+    <string name="web_download">Stáhnout</string>
+    <string name="web_delete">Smazat</string>
+    <string name="web_delete_question">Smazat „%1$s“ z televizoru? Tuto akci nelze vrátit zpět.</string>
+    <string name="web_replace_question">„%1$s“ už existuje. Nahradit?</string>
+    <string name="web_up">o úroveň výš</string>
+    <string name="web_free">Volné místo: %1$s</string>
+    <string name="web_empty">Prázdné.</string>
+    <string name="web_done">hotovo</string>
+    <string name="web_waiting">čeká</string>
+    <string name="web_lost">Žádné spojení. Zkontrolujte, zda je SMB2TV na televizoru otevřená.</string>
+    <string name="web_error">Chyba %1$s</string>
+    <string name="web_error_403">Do této složky nelze zapisovat</string>
+    <string name="web_error_404">Nenalezeno</string>
+    <string name="web_error_409">Tento název už existuje</string>
+    <string name="web_error_413">Soubor je pro tento disk příliš velký</string>
+    <string name="web_error_507">Na disku není dost místa</string>
+</resources>

@@ -1,0 +1,40 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'pl.smb2tv.tv'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'pl.smb2tv.tv'
+        minSdk 21
+        // Celowo 29: z requestLegacyExternalStorage wystarcza zwykłe okienko zgody na pliki.
+        // Nowszy targetSdk wymaga "dostępu do wszystkich plików", którego wiele telewizorów nie umie włączyć.
+        targetSdk 29
+        versionCode 4
+        versionName '1.3'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    lint {
+        // Aplikacja nie trafia do Google Play.
+        disable 'ExpiredTargetSdkVersion', 'OldTargetApi'
+        // Każdy język musi mieć komplet tekstów.
+        error 'MissingTranslation', 'ExtraTranslation'
+    }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+}

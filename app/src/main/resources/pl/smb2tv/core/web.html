@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMB2TV</title>
+<style>
+:root { color-scheme: light dark; --line: #8886; --accent: #1769c2; }
+* { box-sizing: border-box; }
+body { font: 17px/1.45 system-ui, sans-serif; max-width: 760px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 1.3rem; margin: 0 0 12px; }
+nav { margin-bottom: 12px; overflow-wrap: anywhere; }
+a { color: LinkText; }
+ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 11px 8px; border-bottom: 1px solid var(--line); cursor: pointer; }
+li:hover { background: #8882; }
+li.on { background: var(--accent); color: #fff; }
+li:focus-visible { outline: 3px solid #f0a020; outline-offset: -3px; }
+li .name { flex: 1; min-width: 55%; overflow-wrap: anywhere; }
+li .size { white-space: nowrap; opacity: .8; }
+li .do { display: none; flex-basis: 100%; gap: 10px; }
+li.on .do { display: flex; }
+li .do button { background: #fff; color: #111; border-color: #fff; padding: 7px 16px; }
+li .do button.del { color: #b00020; }
+.dir .name { font-weight: 600; }
+.dir .name::before { content: '\1F4C1\FE0E  '; }
+#tools { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+button, label.btn { font: inherit; padding: 10px 18px; border-radius: 8px; border: 1px solid var(--accent); cursor: pointer; background: none; color: inherit; }
+label.btn { background: var(--accent); color: #fff; }
+label.btn:focus-within, button:focus-visible { outline: 3px solid #f0a020; outline-offset: 2px; }
+input[type=file] { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.job { margin: 8px 0; overflow-wrap: anywhere; }
+progress { width: 100%; height: 14px; }
+.bad { color: #d33; }
+body.drop { outline: 4px dashed var(--accent); outline-offset: -8px; }
+#free { opacity: .75; margin-top: 12px; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<h1>SMB2TV</h1>
+<nav id="nav"></nav>
+<div id="tools">
+  <label class="btn"><span id="send"></span><input type="file" id="pick" multiple></label>
+  <button id="mkdir"></button>
+</div>
+<div id="jobs" aria-live="polite"></div>
+<ul id="list"></ul>
+<p id="free"></p>
+<script>
+'use strict';
+// Teksty w języku przeglądarki wstawia serwer (WebServer.page).
+const T = /*TEXTS*/{};
+const fill = (text, value) => text.replace('%1$s', () => value);
+const $ = id => document.getElementById(id);
+document.documentElement.lang = T.language;
+$('send').textContent = T.send;
+$('mkdir').textContent = T.new_folder;
+let path = [], items = [], queue = Promise.resolve(), active = 0;
+const enc = p => p.map(encodeURIComponent).join('/');
+const why = c => c ? T['error_' + c] || fill(T.error, c) : T.lost;
+function size(n) {
+  const u = ['B', 'kB', 'MB', 'GB', 'TB'];
+  let i = 0;
+  while (n >= 1000 && i < 4) { n /= 1000; i++; }
+  return n.toLocaleString(undefined, { maximumFractionDigits: i > 1 ? 1 : 0 }) + ' ' + u[i];
+}
+function link(text, target) {
+  const a = document.createElement('a');
+  a.textContent = text;
+  a.href = '#' + enc(target);
+  return a;
+}
+function message(text) {
+  const p = document.createElement('p');
+  p.className = 'job bad';
+  p.textContent = text;
+  $('jobs').append(p);
+  return p;
+}
+async function load() {
+  try { path = location.hash.slice(1).split('/').filter(Boolean).map(decodeURIComponent); } catch (e) { path = []; }
+  const nav = $('nav');
+  nav.replaceChildren(link('Download', []));
+  path.forEach((p, i) => nav.append(' / ', link(p, path.slice(0, i + 1))));
+  const here = path;
+  let r = null;
+  try { r = await fetch('/api/list/' + enc(here)); } catch (e) { /* r zostaje null */ }
+  if (here !== path) return;
+  if (!r || !r.ok) { $('list').replaceChildren(); $('free').textContent = why(r && r.status); return; }
+  const data = await r.json();
+  if (here !== path) return;
+  items = data.items;
+  const visible = items.filter(i => !i.n.startsWith('.')).sort((a, b) => b.d - a.d);
+  const rows = visible.map(row);
+  if (path.length) rows.unshift(upRow());
+  $('list').replaceChildren(...rows);
+  $('free').textContent = (visible.length ? '' : T.empty + ' ') + fill(T.free, size(data.free));
+}
+function go(target) { location.hash = '#' + enc(target); }
+function line(name, info, dir, act) {
+  const li = document.createElement('li'), n = document.createElement('span'), s = document.createElement('span');
+  li.tabIndex = 0;
+  if (dir) li.className = 'dir';
+  n.className = 'name'; n.textContent = name;
+  s.className = 'size'; s.textContent = info;
+  li.append(n, s);
+  li.onclick = act;
+  li.onkeydown = e => {
+    if (e.target !== li) return;
+    const next = e.key === 'ArrowDown' ? li.nextElementSibling : e.key === 'ArrowUp' ? li.previousElementSibling : null;
+    if (next) { e.preventDefault(); next.focus(); }
+    if (e.key === 'Enter') { e.preventDefault(); act(); }
+  };
+  return li;
+}
+function upRow() { return line('..', T.up, true, () => go(path.slice(0, -1))); }
+function mark(li) {
+  document.querySelectorAll('li.on').forEach(x => x.classList.remove('on'));
+  li.classList.add('on');
+}
+function button(text, act, cls) {
+  const b = document.createElement('button');
+  b.textContent = text;
+  if (cls) b.className = cls;
+  b.onclick = e => { e.stopPropagation(); act(); };
+  return b;
+}
+// Pierwsze kliknięcie podświetla wiersz, drugie w ten sam katalog go otwiera.
+function row(i) {
+  const here = path.concat(i.n), open = () => go(here);
+  const li = line(i.n, i.d ? '' : size(i.s), i.d, () => {
+    if (i.d && li.classList.contains('on')) open(); else mark(li);
+  });
+  const act = document.createElement('div');
+  act.className = 'do';
+  if (i.d) act.append(button(T.open, open));
+  else act.append(button(T.download, () => {
+    const a = document.createElement('a');
+    a.href = '/files/' + enc(here); a.download = i.n;
+    a.click();
+  }), button(T.delete, () => del(i.n, here), 'del'));
+  li.append(act);
+  return li;
+}
+async function del(name, file) {
+  if (!confirm(fill(T.delete_question, name))) return;
+  try {
+    const r = await fetch('/files/' + enc(file), { method: 'DELETE', headers: { 'X-SMB2TV': '1' } });
+    if (!r.ok) message(name + ': ' + why(r.status));
+  } catch (e) { message(T.lost); }
+  load();
+}
+function send(files) {
+  const target = path;
+  for (const f of files) {
+    const old = items.find(i => i.n.toLowerCase() === f.name.toLowerCase());
+    if (old && !confirm(fill(T.replace_question, f.name))) continue;
+    const row = document.createElement('div'), label = document.createElement('div'), bar = document.createElement('progress');
+    row.className = 'job';
+    label.textContent = f.name + ': ' + T.waiting;
+    bar.max = 1; bar.value = 0;
+    row.append(label, bar);
+    $('jobs').append(row);
+    active++;
+    queue = queue.then(() => put(f, target, !!old, label, bar)).then(() => { active--; if (target === path) return load(); });
+  }
+}
+function put(f, target, overwrite, label, bar) {
+  return new Promise(resolve => {
+    const x = new XMLHttpRequest();
+    x.open('PUT', '/files/' + enc(target.concat(f.name)));
+    x.setRequestHeader('X-SMB2TV', '1');
+    if (overwrite) x.setRequestHeader('X-Overwrite', '1');
+    if (f.lastModified) x.setRequestHeader('X-Mtime', String(f.lastModified));
+    x.upload.onprogress = e => {
+      const p = e.total ? e.loaded / e.total : 1;
+      bar.value = p;
+      label.textContent = f.name + ': ' + Math.floor(p * 100) + '% (' + size(f.size) + ')';
+    };
+    x.onloadend = () => {
+      const ok = x.status === 200;
+      label.textContent = f.name + ': ' + (ok ? T.done : why(x.status));
+      label.className = ok ? '' : 'bad';
+      if (ok) bar.remove();
+      resolve();
+    };
+    x.send(f);
+  });
+}
+$('pick').onchange = e => { send([...e.target.files]); e.target.value = ''; };
+$('mkdir').onclick = async () => {
+  const n = prompt(T.folder_name);
+  if (!n || !n.trim()) return;
+  try {
+    const r = await fetch('/api/mkdir/' + enc(path.concat(n.trim())), { method: 'POST', headers: { 'X-SMB2TV': '1' } });
+    if (!r.ok) message(n + ': ' + why(r.status));
+  } catch (e) { message(T.lost); }
+  load();
+};
+addEventListener('dragover', e => { e.preventDefault(); document.body.classList.add('drop'); });
+addEventListener('dragleave', e => { if (!e.relatedTarget) document.body.classList.remove('drop'); });
+addEventListener('drop', e => { e.preventDefault(); document.body.classList.remove('drop'); send([...e.dataTransfer.files]); });
+addEventListener('beforeunload', e => { if (active) e.preventDefault(); });
+addEventListener('hashchange', load);
+load();
+</script>
+</body>
+</html>

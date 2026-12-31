@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="status_running">Läuft. Du kannst jetzt Dateien kopieren.</string>
+    <string name="status_no_network">Kein Netzwerk. Verbinde den Fernseher mit dem WLAN oder per Kabel.</string>
+    <string name="status_no_permission">SMB2TV braucht Zugriff auf Dateien. Drücke „Zugriff erlauben“.</string>
+    <string name="status_error">Server kann nicht gestartet werden: %1$s</string>
+    <string name="port_busy">Port wird von einer anderen App verwendet: %1$s</string>
+    <string name="status_starting">Wird gestartet…</string>
+    <string name="label_smb">Linux, Dateimanager auf dem Handy (ohne Passwort)</string>
+    <string name="label_web">Browser: Handy und jeder Computer</string>
+    <string name="label_windows">Windows 11 24H2 oder neuer, in der Eingabeaufforderung</string>
+    <string name="qr_description">QR-Code mit der Webadresse</string>
+    <string name="hint">Dateien können nur kopiert werden, solange dieser Bildschirm geöffnet ist.</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="folder">Dateien landen im Ordner Download. Freier Speicher: %1$s</string>
+    <string name="folder_error">In den Ordner Download kann nicht geschrieben werden.</string>
+    <string name="allow_access">Zugriff erlauben</string>
+    <string name="exit_question">Es werden gerade Dateien kopiert. Trotzdem schließen?</string>
+    <string name="exit_note">Die Datei, die gerade kopiert wird, bleibt unvollständig.</string>
+    <string name="exit">Schließen</string>
+    <string name="receiving">Empfang: %1$s · %2$s · %3$s/s</string>
+    <string name="sending">Senden: %1$s · %2$s · %3$s/s</string>
+    <string name="last_file">Letzte Datei: %1$s</string>
+
+    <string name="language">de</string>
+
+    <string name="web_send">Dateien hierher hochladen</string>
+    <string name="web_new_folder">Neuer Ordner</string>
+    <string name="web_folder_name">Ordnername</string>
+    <string name="web_open">Öffnen</string>
+    <string name="web_download">Herunterladen</string>
+    <string name="web_delete">Löschen</string>
+    <string name="web_delete_question">„%1$s“ vom Fernseher löschen? Das kann nicht rückgängig gemacht werden.</string>
+    <string name="web_replace_question">„%1$s“ ist bereits vorhanden. Ersetzen?</string>
+    <string name="web_up">eine Ebene höher</string>
+    <string name="web_free">Freier Speicher: %1$s</string>
+    <string name="web_empty">Leer.</string>
+    <string name="web_done">fertig</string>
+    <string name="web_waiting">wartet</string>
+    <string name="web_lost">Keine Verbindung. Prüfe, ob SMB2TV auf dem Fernseher geöffnet ist.</string>
+    <string name="web_error">Fehler %1$s</string>
+    <string name="web_error_403">In diesen Ordner kann nicht geschrieben werden</string>
+    <string name="web_error_404">Nicht gefunden</string>
+    <string name="web_error_409">Dieser Name ist bereits vorhanden</string>
+    <string name="web_error_413">Die Datei ist zu groß für dieses Laufwerk</string>
+    <string name="web_error_507">Nicht genug Speicherplatz auf dem Laufwerk</string>
+</resources>
