@@ -178,6 +178,7 @@ the unit test.
 | `gradle.properties`, `gradlew`, `gradlew.bat`, `gradle/wrapper/` | Gradle settings and launcher |
 | `.gitignore`, `.gitattributes` | what stays out of the repository, line endings |
 | `README.md`, `README.PL.md` | description for users |
+| `docs/transfer.svg`, `docs/transfer.PL.svg` | the picture in the README files |
 | `SOURCE.md`, `SOURCE.PL.md` | this document |
 | `LICENSE` | MIT license |
 | `THIRD-PARTY-NOTICES.md` | licenses of third-party code |

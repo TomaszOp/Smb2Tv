@@ -184,6 +184,7 @@ i test jednostkowy.
 | `gradle.properties`, `gradlew`, `gradlew.bat`, `gradle/wrapper/` | ustawienia i uruchamianie Gradle |
 | `.gitignore`, `.gitattributes` | co nie trafia do repozytorium, końce linii |
 | `README.md`, `README.PL.md` | opis dla użytkownika |
+| `docs/transfer.svg`, `docs/transfer.PL.svg` | rysunek w plikach README |
 | `SOURCE.md`, `SOURCE.PL.md` | ten dokument |
 | `LICENSE` | licencja MIT |
 | `THIRD-PARTY-NOTICES.md` | licencje cudzego kodu |

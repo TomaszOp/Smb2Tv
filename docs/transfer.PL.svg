@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-labelledby="t" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">
+  <title id="t">Telefon i komputer wysyłają pliki przez sieć domową do katalogu Download na Android TV</title>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#FFC44D"/></marker>
+  </defs>
+  <rect width="800" height="600" rx="20" fill="#10181F"/>
+
+  <!-- TV -->
+  <rect x="240" y="34" width="320" height="186" rx="14" fill="#2C3D4B" stroke="#FFC44D" stroke-width="8"/>
+  <path d="M340 242H460" stroke="#FFC44D" stroke-width="10" stroke-linecap="round"/>
+  <text x="400" y="82" font-size="28" font-weight="700" fill="#F2F5F7">SMB2TV</text>
+  <path d="M362 104h24l9 10h43a6 6 0 0 1 6 6v46a6 6 0 0 1 -6 6H362a6 6 0 0 1 -6 -6V110a6 6 0 0 1 6 -6Z" fill="#FFC44D"/>
+  <path d="M400 122V152M388 142L400 155L412 142" fill="none" stroke="#10181F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="400" y="200" font-size="18" fill="#F2F5F7">Download</text>
+  <text x="400" y="276" font-size="20" font-weight="700" fill="#F2F5F7">Android TV</text>
+
+  <!-- arrows with files -->
+  <g fill="none" stroke="#FFC44D" stroke-width="7" stroke-linecap="round">
+    <path d="M208 384L294 256" marker-end="url(#head)"/>
+    <path d="M592 384L506 256" marker-end="url(#head)"/>
+  </g>
+  <g transform="translate(172 346) scale(0.85)">
+    <path d="M-17 -23H7L18 -12V19a4 4 0 0 1 -4 4H-17a4 4 0 0 1 -4 -4V-19a4 4 0 0 1 4 -4Z" fill="#F2F5F7" stroke="#10181F" stroke-width="7" paint-order="stroke"/>
+    <path d="M7 -23V-12H18Z" fill="#A9B7C2"/>
+    <path d="M-13 -5H9M-13 4H9M-13 13H2" stroke="#10181F" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(206 292) scale(1.0)">
+    <path d="M-17 -23H7L18 -12V19a4 4 0 0 1 -4 4H-17a4 4 0 0 1 -4 -4V-19a4 4 0 0 1 4 -4Z" fill="#F2F5F7" stroke="#10181F" stroke-width="7" paint-order="stroke"/>
+    <path d="M7 -23V-12H18Z" fill="#A9B7C2"/>
+    <path d="M-13 -5H9M-13 4H9M-13 13H2" stroke="#10181F" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(628 346) scale(0.85)">
+    <path d="M-17 -23H7L18 -12V19a4 4 0 0 1 -4 4H-17a4 4 0 0 1 -4 -4V-19a4 4 0 0 1 4 -4Z" fill="#F2F5F7" stroke="#10181F" stroke-width="7" paint-order="stroke"/>
+    <path d="M7 -23V-12H18Z" fill="#A9B7C2"/>
+    <path d="M-13 -5H9M-13 4H9M-13 13H2" stroke="#10181F" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(594 292) scale(1.0)">
+    <path d="M-17 -23H7L18 -12V19a4 4 0 0 1 -4 4H-17a4 4 0 0 1 -4 -4V-19a4 4 0 0 1 4 -4Z" fill="#F2F5F7" stroke="#10181F" stroke-width="7" paint-order="stroke"/>
+    <path d="M7 -23V-12H18Z" fill="#A9B7C2"/>
+    <path d="M-13 -5H9M-13 4H9M-13 13H2" stroke="#10181F" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- home network -->
+  <g fill="none" stroke="#A9B7C2" stroke-width="6" stroke-linecap="round">
+    <path d="M370 378a43 43 0 0 1 60 0"/>
+    <path d="M383 393a24 24 0 0 1 34 0"/>
+  </g>
+  <circle cx="400" cy="409" r="5" fill="#A9B7C2"/>
+  <text x="400" y="444" font-size="17" fill="#A9B7C2">sieć domowa</text>
+
+  <!-- phone -->
+  <rect x="152" y="402" width="72" height="122" rx="12" fill="#2C3D4B" stroke="#F2F5F7" stroke-width="6"/>
+  <path d="M180 512H196" stroke="#F2F5F7" stroke-width="4" stroke-linecap="round"/>
+  <path d="M188 484V440M172 455L188 438L204 455" fill="none" stroke="#FFC44D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="188" y="554" font-size="20" font-weight="700" fill="#F2F5F7">Telefon</text>
+  <text x="188" y="578" font-size="16" fill="#A9B7C2">kod QR, strona WWW</text>
+
+  <!-- computer -->
+  <rect x="527" y="402" width="170" height="104" rx="8" fill="#2C3D4B" stroke="#F2F5F7" stroke-width="6"/>
+  <path d="M506 519H718" stroke="#F2F5F7" stroke-width="10" stroke-linecap="round"/>
+  <path d="M612 480V436M596 451L612 434L628 451" fill="none" stroke="#FFC44D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="612" y="554" font-size="20" font-weight="700" fill="#F2F5F7">Komputer</text>
+  <text x="612" y="578" font-size="16" fill="#A9B7C2">folder sieciowy, strona WWW</text>
+</svg>

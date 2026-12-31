@@ -5,6 +5,10 @@
 Prosta aplikacja na Android TV do przegrywania plików na telewizor przez sieć domową, bez pendrive'a. Otwórz aplikację
 na telewizorze i wyślij pliki z komputera albo telefonu. Trafią do katalogu **Download** na telewizorze.
 
+<p align="center">
+  <img src="docs/transfer.PL.svg" width="640" alt="Telefon i komputer wysyłają pliki przez sieć domową do katalogu Download na Android TV">
+</p>
+
 ## Co robi
 
 - Udostępnia katalog **Download** na dwa sposoby jednocześnie:

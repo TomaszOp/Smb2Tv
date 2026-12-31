@@ -5,6 +5,10 @@
 A simple app for Android TV for copying files to the TV over the home network, without a USB stick. Open the app on the TV,
 then send files from a computer or a phone. They land in the TV's **Download** folder.
 
+<p align="center">
+  <img src="docs/transfer.svg" width="640" alt="A phone and a computer send files over the home network to the Download folder on Android TV">
+</p>
+
 ## What it does
 
 - Shares the **Download** folder in two ways at the same time:
